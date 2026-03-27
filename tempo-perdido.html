@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempo Perdido — Legião Urbana (Cifra Club — protótipo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="song-page">
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html" aria-label="Cifra Club — início">
+        <span class="logo__mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#111"/><path d="M10 22c0-4 2.5-7 6-7 2 0 3.5 1 4.5 2.5M14 10v6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="logo__text">cifraclub</span>
+      </a>
+      <div class="search-bar">
+        <input type="search" placeholder="O que você quer tocar hoje?" aria-label="Buscar" />
+        <button type="button" class="search-bar__btn" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      </div>
+      <nav class="site-header__nav">
+        <a class="btn btn--primary" href="#">Oferta exclusiva</a>
+        <a href="#">Listas</a>
+        <a href="#">Enviar cifra</a>
+        <a href="#">Mais</a>
+        <span class="avatar" aria-hidden="true"></span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="musician-strip" aria-live="polite">
+    <span><strong id="musicianStripTitle">Tempo Perdido</strong> · Legião Urbana</span>
+    <div class="musician-strip__actions">
+      <button type="button" class="musician-strip__btn" id="stripAutoScroll">Auto rolagem</button>
+      <button type="button" class="musician-strip__exit" id="exitMusician">Sair do Modo Músico</button>
+    </div>
+  </div>
+
+  <nav class="breadcrumb" aria-label="Navegação">
+    <a href="index.html">página inicial</a> &gt; rock nacional &gt; <a href="#">legião urbana</a> &gt; tempo perdido
+  </nav>
+
+  <div class="song-layout">
+    <aside class="toolbar" id="toolbar">
+      <button type="button" class="toolbar__btn toolbar__btn--accent">▶ Videoaula</button>
+      <button type="button" class="toolbar__btn" id="btnSimplify">Simplificar cifra</button>
+      <button type="button" class="toolbar__btn" id="btnAutoScroll" aria-pressed="false">Auto rolagem <span aria-hidden="true">↕</span></button>
+      <div class="toolbar__row">
+        <button type="button" class="toolbar__mini" id="fontMinus" title="Diminuir texto">A−</button>
+        <button type="button" class="toolbar__mini" disabled>Texto</button>
+        <button type="button" class="toolbar__mini" id="fontPlus" title="Aumentar texto">A+</button>
+      </div>
+      <div class="toolbar__row">
+        <button type="button" class="toolbar__mini" id="transposeMinus" title="Meio tom abaixo">−</button>
+        <button type="button" class="toolbar__mini" disabled>½ Tom</button>
+        <button type="button" class="toolbar__mini" id="transposePlus" title="Meio tom acima">+</button>
+      </div>
+      <button type="button" class="toolbar__btn">Acordes</button>
+      <button type="button" class="toolbar__btn">Afinação</button>
+      <button type="button" class="toolbar__btn">Capotraste</button>
+      <button type="button" class="toolbar__btn">Exibir</button>
+      <div class="toolbar__divider"></div>
+      <button type="button" class="toolbar__btn">＋ Adicionar à lista</button>
+      <button type="button" class="toolbar__btn">Metrônomo</button>
+      <button type="button" class="toolbar__btn">Dicionário</button>
+      <p class="toolbar__hint">Neste protótipo: tom muda <strong>sem recarregar</strong> a página.</p>
+    </aside>
+
+    <main class="song-main">
+      <article>
+        <div class="song-meta">
+          <img class="song-meta__cover" src="https://picsum.photos/seed/legiao/192/192" alt="Capa ilustrativa" width="96" height="96" />
+          <div>
+            <h1 class="song-meta__title">Tempo Perdido</h1>
+            <p class="song-meta__artist">Legião Urbana</p>
+            <div class="song-meta__row">
+              <label class="visually-hidden" for="versionSel">Versão da cifra</label>
+              <select id="versionSel" class="version-select">
+                <option>Cifra: Principal (violão) ✓</option>
+                <option>Versão simplificada</option>
+              </select>
+              <button type="button" class="btn btn--ghost">♡ Favoritar</button>
+            </div>
+          </div>
+          <span class="song-meta__views">1.284.902 exibições</span>
+        </div>
+
+        <p class="tone-badge" id="toneLine">Tom: <span id="toneName">A menor</span> <span id="transposeBadge" class="muted" style="display:inline;font-size:0.85em;"></span></p>
+
+        <div class="song-body" id="songBody" style="font-size: 15px;">
+          <div class="section-block-song" data-section="intro">
+            <div class="section-heading"><span class="section-heading__play" title="Estrutura">▶</span> Intro</div>
+            <p class="line chord-line"><span class="chord" data-chord="Am" tabindex="0">Am</span> <span class="chord" data-chord="G" tabindex="0">G</span> <span class="chord" data-chord="F" tabindex="0">F</span> <span class="chord" data-chord="Am" tabindex="0">Am</span></p>
+            <p class="line lyric-line">&nbsp;</p>
+          </div>
+
+          <div class="section-block-song" data-section="verso-a">
+            <div class="section-heading"><span class="section-heading__play">▶</span> Primeira parte</div>
+            <p class="line chord-line"> <span class="chord" data-chord="Am" tabindex="0">Am</span> <span class="chord" data-chord="G" tabindex="0">G</span></p>
+            <p class="line lyric-line">Todos os dias quando imediatamente acordo</p>
+            <p class="line chord-line"> <span class="chord" data-chord="F" tabindex="0">F</span> <span class="chord" data-chord="C" tabindex="0">C</span></p>
+            <p class="line lyric-line">O meu pensamento mais me faz com você corar</p>
+            <p class="line chord-line"> <span class="chord" data-chord="Dm" tabindex="0">Dm</span> <span class="chord" data-chord="E7" tabindex="0">E7</span></p>
+            <p class="line lyric-line">Eu sei — a vida às vezes pode ser cruel demais</p>
+            <p class="line chord-line"> <span class="chord" data-chord="Am" tabindex="0">Am</span> <span class="chord" data-chord="G" tabindex="0">G</span></p>
+            <p class="line lyric-line">Mas não me deixe só, meu bem, nessa solidão</p>
+          </div>
+
+          <div class="section-block-song" data-section="refrão">
+            <div class="section-heading"><span class="section-heading__play">▶</span> Refrão</div>
+            <p class="line chord-line"> <span class="chord" data-chord="F" tabindex="0">F</span> <span class="chord" data-chord="G" tabindex="0">G</span> <span class="chord" data-chord="Am" tabindex="0">Am</span></p>
+            <p class="line lyric-line">E o tempo perdido a gente não recupera mais</p>
+            <p class="line chord-line"> <span class="chord" data-chord="Bb7M" tabindex="0">Bb7M</span> <span class="chord" data-chord="E7" tabindex="0">E7</span></p>
+            <p class="line lyric-line">Então me diz o que você vai fazer se eu partir</p>
+            <p class="line chord-line"> <span class="chord" data-chord="Am" tabindex="0">Am</span> <span class="chord" data-chord="G" tabindex="0">G</span> <span class="chord" data-chord="F" tabindex="0">F</span> <span class="chord" data-chord="Am" tabindex="0">Am</span></p>
+            <p class="line lyric-line">Antes que o dia acabe e a noite nos esconda o olhar</p>
+          </div>
+
+          <div class="section-block-song" data-section="ponte">
+            <div class="section-heading"><span class="section-heading__play">▶</span> Ponte</div>
+            <p class="line chord-line"> <span class="chord" data-chord="Dm" tabindex="0">Dm</span> <span class="chord" data-chord="G" tabindex="0">G</span></p>
+            <p class="line lyric-line">(trecho demonstrativo — letra adaptada para o protótipo)</p>
+            <p class="line chord-line"> <span class="chord" data-chord="C" tabindex="0">C</span> <span class="chord" data-chord="E7" tabindex="0">E7</span> <span class="chord" data-chord="Am" tabindex="0">Am</span></p>
+            <p class="line lyric-line">Clique em <strong>Bb7M</strong> no refrão para ver o modal rápido de acorde.</p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <aside class="song-rail">
+      <div class="song-rail__thumb" role="button" tabindex="0" aria-label="Reproduzir vídeo">▶</div>
+      <div class="song-rail__caption">Ouça “Tempo Perdido” enquanto estuda (ilustração).</div>
+      <div class="recommendations">
+        <h3>Toque também</h3>
+        <div class="rec-item"><img src="https://picsum.photos/seed/r1/40/40" alt="" /> <div><strong>Creep</strong><span class="muted">Radiohead</span></div></div>
+        <div class="rec-item"><img src="https://picsum.photos/seed/r2/40/40" alt="" /> <div><strong>Hey Jude</strong><span class="muted">The Beatles</span></div></div>
+        <div class="rec-item"><img src="https://picsum.photos/seed/r3/40/40" alt="" /> <div><strong>Have You Ever Seen The Rain</strong><span class="muted">CCR</span></div></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="comments-zone">
+    <div>
+      <h2>234 comentários</h2>
+      <div class="comment-box">
+        <span class="avatar" style="width:40px;height:40px;"></span>
+        <textarea placeholder="Adicione um comentário"></textarea>
+      </div>
+      <button type="button" class="btn btn--ghost" disabled>Comentar</button>
+      <p class="muted" style="margin-top:1rem;font-size:0.85rem;">Comentários ilustrativos — na entrega, relate como o Modo Foco reduz distração nesta área.</p>
+    </div>
+    <div>
+      <div class="poll">
+        <p class="poll__q">Conseguiu tocar?</p>
+        <div class="poll__btns">
+          <button type="button" class="poll__yes">Sim</button>
+          <button type="button" class="poll__no">Não</button>
+        </div>
+        <p class="muted" style="margin-top:0.75rem;font-size:0.8rem;">1.301 tocaram · 139 ainda não</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Protótipo acadêmico — referência visual inspirada no Cifra Club. Melhorias: Modo Músico, Modo Foco, modal de acorde, auto-scroll com slider, transposição sem reload.</p>
+  </footer>
+
+  <div class="autoscroll-dock" id="autoscrollDock" aria-hidden="true">
+    <label for="scrollSpeed">Velocidade</label>
+    <input type="range" id="scrollSpeed" min="1" max="100" value="35" />
+    <span class="autoscroll-value" id="scrollSpeedVal">35</span>
+  </div>
+
+  <div class="fab-stack">
+    <button type="button" class="fab fab--musician" id="fabMusician" title="Modo Músico">🎸</button>
+    <span class="fab-label">Modo Músico</span>
+    <button type="button" class="fab fab--zen" id="fabZen" title="Modo Foco">◎</button>
+    <span class="fab-label">Modo Foco</span>
+  </div>
+
+  <div class="modal-overlay" id="chordModal" role="dialog" aria-modal="true" aria-labelledby="chordModalTitle">
+    <div class="chord-modal" id="chordModalPanel">
+      <h2 class="chord-modal__title" id="chordModalTitle">Am</h2>
+      <p class="chord-modal__hint">Toque fora ou Esc para fechar · “Ouvir” toca uma referência rápida.</p>
+      <div id="chordModalDiagram"></div>
+      <div class="chord-modal__actions">
+        <button type="button" class="btn-sound" id="chordPlayBtn">Ouvir sugestão</button>
+        <button type="button" id="chordVarBtn">Variar acorde</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <style>
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  </style>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
